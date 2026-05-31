@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Internship</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="{% static 'css/edit_internship.css' %}">
+    <!-- Bootstrap CDN (optional for styling) -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+            <a class="navbar-brand" href="#">IWS</a>
+             <div class="ml-auto">
+                <!-- Back to Dashboard -->
+                <a href="{% url 'view_internships' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>Back to view internship
+                </a>
+             </div>
+    </nav>
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Edit Internship</h2>
+        <form method="POST" enctype="multipart/form-data" action="">
+            {% csrf_token %}
+            <!-- Internship Title -->
+            <div class="form-group">
+                <label for="title">Internship Title</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="Enter internship title" value="{{ internship.title }}" required>
+            </div>
+            
+            <!-- Description -->
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="4" placeholder="Provide a detailed description" required>{{ internship.description }}</textarea>
+            </div>
+
+            <!-- Start Date -->
+            <div class="form-group">
+                <label for="start_date">Start Date</label>
+                <input type="date" class="form-control" id="start_date" name="start_date" value="{{ internship.start_date }}" required>
+            </div>
+
+            <!-- Duration -->
+            <div class="form-group">
+                <label for="duration">Duration (in months)</label>
+                <input type="number" class="form-control" id="duration" name="duration" placeholder="e.g., 3" value="{{ internship.duration }}" required>
+            </div>
+
+            <!-- Location -->
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" class="form-control" id="location" name="location" placeholder="Enter location" value="{{ internship.location }}" required>
+            </div>
+
+            <!-- Stipend -->
+            <div class="form-group">
+                <label for="stipend">Stipend (₹)</label>
+                <input type="number" class="form-control" id="stipend" name="stipend" placeholder="Enter stipend amount" value="{{ internship.stipend }}">
+            </div>
+
+            <!-- Keywords -->
+            <div class="form-group">
+                <label for="keywords">Keywords</label>
+                <input type="text" class="form-control" id="keywords" name="keywords" placeholder="e.g., Python, Marketing" value="{{ internship.keywords }}" required>
+            </div>
+
+            <!-- Skills Required -->
+            <div class="form-group">
+                <label for="skills">Skills Required</label>
+                <input type="text" class="form-control" id="skills" name="skills" placeholder="e.g., Python, Marketing, Communication" value="{{ internship.skills }}">
+            </div>
+
+            <!-- Flyer Upload -->
+            <div class="form-group">
+                <label for="flyer">Upload Flyer</label>
+                <input type="file" class="form-control-file" id="flyer" name="image">
+                {% if internship.image %}
+                <p>Current Flyer: <a href="{{ internship.image.url }}" target="_blank">View</a></p>
+                {% endif %}
+            </div>
+
+            <!-- Application Deadline -->
+            <div class="form-group">
+                <label for="deadline">Application Deadline</label>
+                <input type="date" class="form-control" id="deadline" name="deadline" value="{{ internship.deadline }}" required>
+            </div>
+
+           <!-- Is Free -->
+            <div class="form-group">
+                <label for="is_free">Is this internship free?</label>
+                <select class="form-control" id="is_free" name="is_free">
+                    <option value="True" {% if internship.is_free %}selected{% endif %}>Free</option>
+                    <option value="False" {% if not internship.is_free %}selected{% endif %}>Paid</option>
+                </select>
+            </div>
+
+            <!-- Amount (Only for Paid Internships) -->
+            <div class="form-group" id="amount_field">
+                <label for="amount">Amount (₹)</label>
+                <input type="number" class="form-control" id="amount" name="amount" placeholder="Enter amount for the internship" value="{{ internship.amount }}">
+            </div>
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary btn-block">Update Internship</button>
+        </form>
+    </div>
+
+    <!-- Optional JS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const isFreeSelect = document.getElementById('is_free');
+            const amountField = document.getElementById('amount_field');
+    
+            // Function to toggle the amount field visibility based on 'Is Free' selection
+            function toggleAmountField() {
+                if (isFreeSelect.value === 'False') {
+                    amountField.style.display = 'block';  // Show amount field if paid
+                } else {
+                    amountField.style.display = 'none';   // Hide amount field if free
+                }
+            }
+    
+            // Call toggleAmountField on page load to initialize visibility
+            toggleAmountField();
+    
+            // Add event listener to update when the "Is Free" select field changes
+            isFreeSelect.addEventListener('change', toggleAmountField);
+        });
+    </script>
+    
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Application Details</title>
+    <link rel="stylesheet" href="{% static 'css/view_application.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h2>Application Details</h2>
+        </header>
+        <div class="details-section">
+            <div class="detail-item">
+                <span class="detail-label">Internship:</span>
+                <span class="detail-value">{{ application.internship.title }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Organization:</span>
+                <span class="detail-value">{{ application.internship.organization.company_name }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Name:</span>
+                <span class="detail-value">{{ application.name }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Email:</span>
+                <span class="detail-value">{{ application.email }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Contact Number:</span>
+                <span class="detail-value">{{ application.contact_number }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Education Status:</span>
+                <span class="detail-value">{{ application.education_status }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Cover Page:</span>
+                <p class="detail-value">{{ application.cover_page }}</p>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Resume:</span>
+                <span class="detail-value"><a href="{{ application.resume.url }}" target="_blank">Download Resume</a></span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">LinkedIn Profile:</span>
+                <span class="detail-value"><a href="{{ application.linkedin_profile }}" target="_blank">{{ application.linkedin_profile }}</a></span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Status:</span>
+                <span class="detail-value">{{ application.get_status_display }}</span>
+            </div>
+            <!-- Payment Status Section -->
+            <div class="detail-item">
+                <span class="detail-label">Payment Status:</span>
+                <span class="detail-value">
+                    {% if application.internship.is_free %}
+                        No Payment Required
+                    {% else %}
+                        {% if application.is_paid %}
+                            Payment Completed
+                        {% else %}
+                            Payment Pending
+                        {% endif %}
+                    {% endif %}
+                </span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Applied At:</span>
+                <span class="detail-value">{{ application.applied_at|date:"M d, Y h:i A" }}</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

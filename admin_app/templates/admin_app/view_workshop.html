@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Workshop</title>
+    <link rel="stylesheet" href="{% static 'css/view_workshop.css' %}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/custom-admin/manage-workshop-posts" class="nav-link">Back to workshop posts</a>
+    </nav>
+
+    <!-- Workshop Details Section -->
+    <div class="container">
+        <h1>Workshop Details</h1>
+
+        <!-- Workshop Card -->
+        <div class="workshop-card">
+            <h2>{{ workshop.title }}</h2>
+            <p class="status {{ workshop.status }}">{{ workshop.get_status_display }}</p>
+
+            <div class="workshop-details">
+                <!-- Flexbox container for better alignment -->
+                <div class="detail">
+                    <strong>Description:</strong>
+                    <span>{{ workshop.description }}</span>
+                </div>
+
+                <div class="detail">
+                    <strong>Date:</strong>
+                    <span>{{ workshop.date|date:"F j, Y" }}</span>
+                </div>
+
+                <div class="detail">
+                    <strong>Duration:</strong>
+                    <span>{{ workshop.duration }}</span>
+                </div>
+
+                <div class="detail">
+                    <strong>Location:</strong>
+                    <span>{{ workshop.location }}</span>
+                </div>
+
+                <div class="detail">
+                    <strong>Fees:</strong>
+                    <span>{{ workshop.fees|default:"N/A" }}</span>
+                </div>
+
+                <div class="detail">
+                    <strong>Capacity:</strong>
+                    <span>{{ workshop.capacity }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

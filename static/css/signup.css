@@ -1,0 +1,56 @@
+body {
+    background-color: #f4f7fc;
+    font-family: 'Arial', sans-serif;
+}
+
+.card {
+    border-radius: 12px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+.card h2 {
+    font-size: 2rem;
+    color: #333;
+}
+
+.card .form-label {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #555;
+}
+
+.card .form-control {
+    border-radius: 8px;
+    font-size: 1rem;
+    padding: 15px;
+}
+
+.card .form-control:focus {
+    border-color: #5cb85c;
+    box-shadow: 0 0 10px rgba(92, 184, 92, 0.5);
+}
+
+.card .btn {
+    font-size: 1.1rem;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #4caf50;
+    border: none;
+}
+
+.card .btn:hover {
+    background-color: #45a049;
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+
+.card .text-danger p {
+    font-size: 0.9rem;
+    color: #ff3b30;
+}
+
+.card .mb-3 {
+    margin-bottom: 20px;
+}

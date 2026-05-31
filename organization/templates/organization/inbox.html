@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbox</title>
+    <link rel="stylesheet" href="{% static 'css/inbox.css' %}">
+    <!-- Font Awesome for icons (optional) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar Section -->
+    <header>
+        <nav class="navbar">
+            <a href="{% url 'main_app:organization_dashboard' %}" class="nav-link">
+                <i class="fas fa-arrow-left"></i> Back to Dashboard
+            </a>
+        </nav>
+    </header>
+
+    <!-- Page Title -->
+    <h1 class="text-center">Inbox</h1>
+
+    <!-- Messages Section -->
+    <div class="messages-container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {% if not message.is_read %}unread{% endif %}">
+                    <h3 class="message-subject">{{ message.subject }}</h3>
+                    <p class="message-body">{{ message.body }}</p>
+                    <small class="message-date">Received on: {{ message.created_at|date:"M d, Y h:i A" }}</small>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-messages">No messages available.</p>
+        {% endif %}
+    </div>
+
+    <!-- Optional Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</body>
+</html>

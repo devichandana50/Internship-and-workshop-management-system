@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Application</title>
+    <link rel="stylesheet" href="{% static 'css/review_application.css' %}">
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav>
+    <ul>
+        <li><a href="{% url 'main_app:organization_dashboard' %}">Dashboard</a></li>
+        <li><a href="{% url 'manage_applications' %}">Manage Applications</a></li>
+        <li><a href="{% url 'main_app:organization_logout' %}">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="content-wrapper">
+    <h2>Review Application for {{ application.internship.title }}</h2>
+    <p><strong>Applicant:</strong> {{ application.student.username }}</p>
+    <p><strong>Email:</strong> {{ application.student.email }}</p>
+    <p><strong>Contact:</strong> {{ application.contact_number }}</p>
+    <p><strong>Education Status:</strong> {{ application.education_status }}</p>
+    <p><strong>CGPA:</strong> {{ application.cgpa }}</p>
+    <p><strong>Resume:</strong> <a href="{{ application.resume.url }}" target="_blank">View Resume</a></p>
+    <p><strong>Cover Page:</strong> {{ application.cover_page }}</p>
+    <!-- Payment Details Section -->
+    <div class="payment-details">
+        {% if not application.internship.is_free %}
+            <p><strong>Payment Amount:</strong> ₹{{ application.internship.amount }}</p>
+        {% else %}
+            <p><strong>Payment Details:</strong> Not Applicable (Internship is unpaid)</p>
+        {% endif %}
+    </div>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" name="action" value="approve">Approve</button>
+        <button type="submit" name="action" value="reject">Reject</button>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Organizations</title>
+    <link rel="stylesheet" href="{% static 'css/manage_organizations.css' %}">
+
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="/custom-admin/admin_dashboard" class="nav-link">Back to Dashboard</a>
+        </nav>
+    </header>
+    <h1>Manage Organizations</h1>
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Company Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for org in organizations %}
+            <tr>
+                <td>{{ org.id }}</td>
+                <td>{{ org.company_name }}</td>
+                <td>{{ org.email }}</td>
+                <td>
+                    {% if org.is_active %}
+                        Active
+                    {% else %}
+                        Blocked
+                    {% endif %}
+                </td>
+                <td>
+                    {% if org.is_active %}
+                        <a href="{% url 'admin_app:block_organization' org.id %}" class="btn btn-warning">Block</a>
+                    {% else %}
+                        <a href="{% url 'admin_app:unblock_organization' org.id %}" class="btn btn-warning">Unblock</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

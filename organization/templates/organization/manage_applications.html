@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Applications</title>
+    <link rel="stylesheet" href="{% static 'css/manage_applications.css' %}">
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav>
+    <ul>
+        <li><a href="{% url 'main_app:organization_dashboard' %}">Dashboard</a></li>
+        <li><a href="{% url 'approved_internships' %}">Approved Internship Applicants</a></li>
+        <li><a href="{% url 'approved_workshops' %}">Workshop Applicants</a></li>
+        <li><a href="{% url 'main_app:organization_logout' %}">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="notifications">
+    <h2>Unread Notifications</h2>
+    {% if notifications %}
+        <ul>
+            {% for notification in notifications %}
+                <li>{{ notification.subject }} - {{ notification.created_at }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No new notifications.</p>
+    {% endif %}
+</div>
+
+<div class="applications">
+    <h2>Pending Applications</h2>
+    {% if applications %}
+        <ul>
+            {% for application in applications %}
+                <li>
+                    <strong>{{ application.student.username }}</strong> - {{ application.internship.title }} <br>
+                    <a href="{% url 'review_application' application.id %}">Review Application</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No pending applications.</p>
+    {% endif %}
+</div>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ internship.title }} - Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/apply_for_internship.css' %}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="{% url 'student_home' %}">Home</a></li>
+            <li>
+                <a href="{% url 'profile' %}">
+                    <i class="fas fa-user-circle"></i> Profile
+                </a>
+            <li><a href="{% url 'main_app:student_logout' %}">Logout</a></li>
+        </ul>
+    </nav>
+<div class="application-form-container">
+    <h1>Apply for Internship</h1>
+    <p><strong>Internship:</strong> {{ internship.title }}</p>
+    <p><strong>Organization:</strong> {{ internship.organization.company_name }}</p>
+
+    <form method="POST" enctype="multipart/form-data" class="application-form">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <div class="error-message">
+                        {% for error in field.errors %}
+                            <p>{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn-submit">Register</button>
+    </form>
+</div>
+</body>
+</html>

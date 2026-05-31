@@ -1,0 +1,179 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Internship</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="{% static 'css/create_internship.css' %}">
+    <!-- Bootstrap CDN -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">IWMS</a>
+            <div class="ml-auto">
+                <a href="{% url 'main_app:organization_dashboard' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    </div>  -->
+
+    <!-- Create Internship Form -->
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Create Internship</h2>
+
+        <!-- Display Form Errors (Non-field errors) -->
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" action="{% url 'create_internship' %}">
+            {% csrf_token %}
+
+            <!-- Internship Title -->
+            <div class="form-group">
+                <label for="title">Internship Title</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="Enter internship title" required value="{{ form.title.value|default:'' }}">
+                {% if form.title.errors %}
+                    <small class="text-danger">{{ form.title.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="4" placeholder="Provide a detailed description" required>{{ form.description.value|default:'' }}</textarea>
+                {% if form.description.errors %}
+                    <small class="text-danger">{{ form.description.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Start Date -->
+            <div class="form-group">
+                <label for="start_date">Start Date</label>
+                <input type="date" class="form-control" id="start_date" name="start_date" required value="{{ form.start_date.value|default:'' }}">
+                {% if form.start_date.errors %}
+                    <small class="text-danger">{{ form.start_date.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Duration -->
+            <div class="form-group">
+                <label for="duration">Duration (in months)</label>
+                <input type="number" class="form-control" id="duration" name="duration" placeholder="e.g., 3" required value="{{ form.duration.value|default:'' }}">
+                {% if form.duration.errors %}
+                    <small class="text-danger">{{ form.duration.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Location -->
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" class="form-control" id="location" name="location" placeholder="Enter internship location" required value="{{ form.location.value|default:'' }}">
+                {% if form.location.errors %}
+                    <small class="text-danger">{{ form.location.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Stipend -->
+            <div class="form-group">
+                <label for="stipend">Stipend (₹)</label>
+                <input type="number" class="form-control" id="stipend" name="stipend" placeholder="Enter stipend amount (optional)" value="{{ form.stipend.value|default:'' }}">
+                {% if form.stipend.errors %}
+                    <small class="text-danger">{{ form.stipend.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Skills Required -->
+            <div class="form-group">
+                <label for="skills">Skills Required</label>
+                <input type="text" class="form-control" id="skills" name="skills" placeholder="e.g., Python, Marketing, Communication" value="{{ form.skills.value|default:'' }}">
+            </div>
+
+            <!-- Flyer Upload -->
+            <div class="form-group">
+                <label for="flyer">Upload Flyer</label>
+                <input type="file" class="form-control-file" id="flyer" name="image">
+                {% if form.image.errors %}
+                    <small class="text-danger">{{ form.image.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Application Deadline -->
+            <div class="form-group">
+                <label for="deadline">Application Deadline</label>
+                <input type="date" class="form-control" id="deadline" name="deadline" required value="{{ form.deadline.value|default:'' }}">
+                {% if form.deadline.errors %}
+                    <small class="text-danger">{{ form.deadline.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Keywords -->
+            <div class="form-group">
+                <label for="keywords">Keywords</label>
+                <input type="text" class="form-control" id="keywords" name="keywords" placeholder="Enter relevant keywords" value="{{ form.keywords.value|default:'' }}">
+            </div>
+
+            <!-- Paid or Free Internship -->
+            <div class="form-group">
+                <label for="is_free">Is the Internship Free?</label>
+                <input type="checkbox" id="is_free" name="is_free" checked>
+                <label for="is_free">Check if internship is free (default is free)</label>
+            </div>
+
+            <!-- Amount -->
+            <div class="form-group" id="amount-group" style="display: none;">
+                <label for="amount">Amount (₹)</label>
+                <input type="number" class="form-control" id="amount" name="amount" placeholder="Enter the amount" value="{{ form.amount.value|default:'' }}">
+                {% if form.amount.errors %}
+                    <small class="text-danger">{{ form.amount.errors.0 }}</small>
+                {% endif %}
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary btn-block">Submit</button>
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const isFreeCheckbox = document.getElementById('is_free');
+            const amountGroup = document.getElementById('amount-group');
+            
+            // Toggle amount field visibility based on is_free checkbox
+            isFreeCheckbox.addEventListener('change', function () {
+                if (this.checked) {
+                    amountGroup.style.display = 'none';
+                } else {
+                    amountGroup.style.display = 'block';
+                }
+            });
+
+            // Initialize visibility on page load
+            if (!isFreeCheckbox.checked) {
+                amountGroup.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

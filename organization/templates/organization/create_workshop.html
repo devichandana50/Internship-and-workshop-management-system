@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Workshop</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="{% static 'css/create_internship.css' %}">
+    <!-- Bootstrap CDN -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">IWMS</a>
+            <div class="ml-auto">
+                <a href="{% url 'main_app:organization_dashboard' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    </div> 
+    <!-- Create Workshop Form -->
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Create Workshop</h2>
+        <form method="POST" enctype="multipart/form-data" action="{% url 'create_workshop' %}">
+            {% csrf_token %}
+
+            <!-- Workshop Title -->
+            <div class="form-group">
+                <label for="title">Workshop Title</label>
+                <input type="text" class="form-control" id="title" name="title" placeholder="Enter workshop title" required>
+            </div>
+            
+            <!-- Description -->
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="4" placeholder="Provide a detailed description" required></textarea>
+            </div>
+
+            <!-- Date -->
+            <div class="form-group">
+                <label for="date">Date</label>
+                <input type="date" class="form-control" id="date" name="date" required>
+            </div>
+
+            <!-- Duration -->
+            <div class="form-group">
+                <label for="duration">Duration(in hours)</label>
+                <input type="text" class="form-control" id="duration" name="duration" placeholder="e.g., 2 hours,5hours.." required>
+            </div>
+
+            <!-- Location -->
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" class="form-control" id="location" name="location" placeholder="Online / Enter location" required>
+            </div>
+
+            <!-- Fees -->
+            <div class="form-group">
+                <label for="fees">Fees (₹)</label>
+                <input type="number" class="form-control" id="fees" name="fees" placeholder="Enter the fees (optional)">
+            </div>
+
+            <!-- Maximum Participants -->
+            <div class="form-group">
+                <label for="capacity">Maximum Participants</label>
+                <input type="number" class="form-control" id="capacity" name="capacity" placeholder="Enter the maximum number of participants" required>
+            </div>
+
+            <!-- Keywords -->
+            <div class="form-group">
+                <label for="keywords">Keywords</label>
+                <input type="text" class="form-control" id="keywords" name="keywords" placeholder="Enter relevant keywords">
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary btn-block">Create Workshop</button>
+        </form>
+    </div>
+</body>
+</html>

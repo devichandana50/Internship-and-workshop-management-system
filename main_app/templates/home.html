@@ -1,0 +1,222 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship & Workshop Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+       /*hero section*/
+.hero-section {
+    background: url("{% static 'images/bg.png' %}") no-repeat center center/cover;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60vh;
+    position: relative;
+    overflow: hidden;
+padding: 60px 20px; /* Padding around the content */
+display: flex;
+justify-content: center;
+align-items: center;
+height: 60vh; /* Full viewport height */
+position: relative; /* Ensure child elements are positioned relative to this */
+overflow: hidden; /* Prevent content overflow */
+}
+
+.hero-content {
+background: rgba(255, 255, 255, 0.7); /* White with some transparency */
+border-radius: 20px; /* Rounded corners */
+padding: 40px;
+width: 70%; /* Adjust width to make it smaller */
+max-width: 600px; /* Maximum width */
+text-align: center;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Shadow for a card-like effect */
+backdrop-filter: blur(10px); /* Add a blur effect to create the merged look */
+}
+
+.hero-content h1,
+.hero-content p {
+color: #333; /* Adjust text color for readability */
+}
+
+.hero-content .btn {
+border: 2px solid #333;
+padding: 10px 30px;
+font-size: 1.2rem;
+transition: all 0.3s;
+color: #333;
+background-color: transparent;
+border-radius: 5px;
+}
+
+.hero-content .btn:hover {
+background-color: #333;
+color: white; /* Text becomes white when hovered */
+}
+    </style>
+
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">IWMS</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-dark" href="/">Home</a></li> 
+                    <li class="nav-item"><a class="nav-link text-dark" href="#about">About Us</a></li> 
+                    <li class="nav-item"><a class="nav-link text-dark" href="{% url 'main_app:login' %}">Login</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+<header class="hero-section">
+    <div class="hero-content">
+        <h1 class="display-4 fw-bold">Welcome to IWM System...</h1>
+        <p class="lead">Discover, connect, and grow with our platform.</p>
+        <a href="{% url 'main_app:choose_role' %}" class="btn btn-outline-light btn-lg mt-3">Get Started</a>
+    </div>
+</header>
+
+    <!-- Features Section -->
+    <section class="features-section py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="fw-bold text-primary mb-4">Why Choose Us?</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow h-100">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">For Students/Graduates</h5>
+                            <p class="card-text">Apply for internships and workshops, track your applications, and connect with organizations.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card border-0 shadow h-100">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary">For Organizations</h5>
+                            <p class="card-text">Post opportunities, manage applications, and find the perfect talent for your projects.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section py-5 bg-light">
+        <div class="container text-center">
+            <h2 class="fw-bold text-primary mb-4">About Us</h2>
+            <p class="lead mb-4">At IWM System, we bridge the gap between students and organizations, creating opportunities for growth and success. Our platform simplifies connections, ensuring a seamless experience for everyone involved.</p>
+            
+            <!-- Contact Details Section -->
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="card shadow-lg border-0 mb-4">
+                        <div class="card-header text-white bg-primary">
+                            <h5 class="mb-0">Contact Us</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>If you have any questions, don't hesitate to reach out to us:</p>
+                            <ul class="list-unstyled">
+                                <li><strong>Email:</strong> <a href="mailto:contact@iwm.com" class="text-primary">contact@iwm.com</a></li>
+                                <li><strong>Phone:</strong> <a href="tel:+1234567890" class="text-primary">+1 234 567 890</a></li>
+                                <li><strong>Address:</strong> 1234 Internship Lane, City, Country</li>
+                            </ul>
+                            <p>We're happy to assist you and will respond as soon as possible!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-4 bg-primary text-white">
+        <div class="container text-center">
+            <p class="mb-1">&copy; 2025 Internship & Workshop Management System. All Rights Reserved.</p>
+            <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a>
+            <a href="#" class="text-white text-decoration-none">Terms of Service</a>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+<!-- # main_app/views.py
+from django.shortcuts import render, redirect
+from django.contrib.auth import authenticate, login
+from django.contrib.auth.models import User
+from django.contrib import messages
+from .models import CustomStudent, CustomOrganization
+from django.contrib.auth.hashers import check_password
+
+def user_login(request):
+    if request.method == 'POST':
+        email = request.POST.get('email')
+        password = request.POST.get('password')
+
+        # Check CustomStudent table
+        try:
+            student = CustomStudent.objects.get(email=email)
+            if check_password(password, student.password):  # Verify hashed password
+                messages.success(request, "Login successful!")
+                return redirect('home')
+        except CustomStudent.DoesNotExist:
+            pass
+
+        # Check CustomOrganization table
+        try:
+            organization = CustomOrganization.objects.get(email=email)
+            if check_password(password, organization.password):  # Verify hashed password
+                # Set the session to indicate the organization is logged in
+                request.session['organization_id'] = organization.id
+                messages.success(request, "Login successful!")
+                return redirect('organization_dashboard')  # Redirect to organization dashboard
+        except CustomOrganization.DoesNotExist:
+            pass
+
+        # Check if user is admin (optional; customize as needed)
+        if email == 'admin@gmail.com' and password == 'adminpassword':  # Replace with actual logic
+            user = authenticate(username=email, password=password)
+            if user:
+                login(request, user)
+                return redirect('admin_dashboard')
+
+        messages.error(request, "Invalid email or password")
+    return render(request, 'login.html')
+
+# Student homepage
+def home(request):
+    return render(request, 'home.html')
+
+# Organization dashboard
+def organization_dashboard(request):
+    # Get the organization from the session
+    organization_id = request.session.get('organization_id')
+    if organization_id:
+        organization = CustomOrganization.objects.get(id=organization_id)
+        return render(request, 'organization_dashboard.html', {'organization': organization})
+    else:
+        return redirect('login')
+
+# Admin dashboard
+def admin_dashboard(request):
+    return render(request, 'admin_dashboard.html') -->

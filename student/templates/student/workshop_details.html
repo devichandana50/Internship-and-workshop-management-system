@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ workshop.title }} - Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/workshop_details.css' %}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="{% url 'student_home' %}">Home</a></li>
+            <li>
+                <a href="{% url 'profile' %}">
+                    <i class="fas fa-user-circle"></i> Profile
+                </a>
+            <li><a href="{% url 'main_app:student_logout' %}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Workshop Detail Section -->
+    <div class="workshop-detail-container">
+        <div class="workshop-header">
+            <h1>{{ workshop.title }}</h1>
+            <p class="workshop-organizer">{{ workshop.organization.company_name }}</p>
+        </div>
+
+        <div class="workshop-main">
+            <div class="workshop-info">
+                <table>
+                    <tr>
+                        <td><strong>Description:</strong></td>
+                        <td>{{ workshop.description }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Date:</strong></td>
+                        <td>{{ workshop.date }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Duration(in hours):</strong></td>
+                        <td>{{ workshop.duration }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Location:</strong></td>
+                        <td>{{ workshop.location }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fees:</strong></td>
+                        <td>{% if workshop.fees %}{{ workshop.fees }}{% else %}Free{% endif %}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Capacity:</strong></td>
+                        <td>{{ workshop.capacity }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Registered Participants:</strong></td>
+                        <td>{{ workshop.participants.count }}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Register Now Button -->
+            <div class="register-now-container">
+                <button class="register-btn" id="register-btn" {% if workshop.is_full %}disabled{% endif %}>
+                    {% if workshop.is_full %}
+                        Workshop Full
+                    {% else %}
+                        Register Now
+                    {% endif %}
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+<script>
+    // Pass boolean value to JS for checking if the workshop is full
+    var isFull = "{{ workshop.is_full|yesno:'true,false'|escapejs }}";
+
+    document.getElementById('register-btn').addEventListener('click', function() {
+        if (isFull === 'true') {
+            alert('Sorry, this workshop is full.');
+        } else {
+            window.location.href = "{% url 'register_for_workshop' workshop.id %}";
+        }
+    });
+</script>

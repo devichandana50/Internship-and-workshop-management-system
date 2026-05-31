@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approved Internship Applicants</title>
+    <link rel="stylesheet" href="{% static 'css/approved_applicant.css' %}">
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="{% url 'main_app:organization_dashboard' %}">Dashboard</a></li>
+        <li><a href="{% url 'manage_applications' %}">Manage Applications</a></li>
+        <li><a href="{% url 'main_app:organization_logout' %}">Logout</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <h2>Approved Internship Applicants</h2>
+
+    {% for internship, applicants in internship_data.items %}
+        <div class="internship-details">
+            <h3>{{ internship.title }} ({{ internship.organization.name }})</h3>
+            <p><strong>Location:</strong> {{ internship.location }}</p>
+            <p><strong>Duration:</strong> {{ internship.duration }} months</p>
+        </div>
+
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Resume</th>
+            </tr>
+            {% for applicant in applicants %}
+            <tr>
+                <td>{{ applicant.student.username }}</td>
+                <td>{{ applicant.student.email }}</td>
+                <td><a href="{{ applicant.resume.url }}" class="resume-link" target="_blank">View Resume</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" class="no-data">No approved applicants.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% empty %}
+        <p class="no-data">No internships with approved applicants.</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Workshop Posts</title>
+    <link rel="stylesheet" href="{% static 'css/manage_workshop_posts.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="/custom-admin/admin_dashboard" class="nav-link">Back to Dashboard</a>
+        </nav>
+    </header>
+    <h1>Manage Workshop Posts</h1>
+    
+    <div class="table-container">
+        <table class="workshop-table">
+            <thead>
+                <tr>
+                    <th>Workshop ID</th>
+                    <th>Title</th>
+                    <th>Organization</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for workshop in workshops %}
+                <tr>
+                    <td>{{ workshop.id }}</td>
+                    <td>{{ workshop.title }}</td>
+                    <td>{{ workshop.organization.company_name }}</td>
+                    <td>{{ workshop.get_status_display }}</td>
+                    <td>
+                        {% if workshop.status == 'pending' %}
+                            <a href="{% url 'admin_app:update_workshop_status' workshop.id 'approved' %}" 
+                               class="approve-btn" 
+                               title="Approve this workshop and notify the organization.">Approve</a>
+                            <a href="{% url 'admin_app:update_workshop_status' workshop.id 'rejected' %}" 
+                               class="reject-btn" 
+                               title="Reject this workshop and notify the organization.">Reject</a>
+                        {% endif %}
+                        <a href="{% url 'admin_app:view_workshop' workshop.id %}" class="view-btn">View</a>
+                    </td>                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register for Workshop</title>
+</head>
+<style>
+    /* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fc;
+    color: #333;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+/* Header */
+h1 {
+    color: #4CAF50;
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Workshop Details */
+p {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+strong {
+    font-weight: bold;
+    color: #555;
+}
+
+/* Fees section */
+p strong {
+    color: #333;
+}
+
+/* Form Styling */
+form {
+    margin-top: 30px;
+    text-align: center;
+}
+
+button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+/* Link Back to Home */
+a {
+    display: block;
+    text-align: center;
+    font-size: 1.1em;
+    margin-top: 20px;
+    text-decoration: none;
+    color: #007bff;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+/* Section Wrapper */
+section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+section p {
+    font-size: 1.1em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2em;
+    }
+
+    p {
+        font-size: 1em;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+
+    a {
+        font-size: 1em;
+    }
+}
+
+</style>
+<body>
+
+    <h1>Register for Workshop: {{ workshop.title }}</h1>
+
+    <p><strong>Workshop Details:</strong></p>
+    <p><strong>Location:</strong> {{ workshop.location }}</p>
+    <p><strong>Date:</strong> {{ workshop.date }}</p>
+    <p><strong>Fees:</strong> {% if workshop.fees %}{{ workshop.fees }}{% else %}Free{% endif %}</p>
+
+    <p>Are you sure you want to register for this workshop?</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit">Register</button>
+    </form>
+
+    <a href="{% url 'student_home' %}">Back to Home</a>
+
+</body>
+</html>
+
+
+
+
+

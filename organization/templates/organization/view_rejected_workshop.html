@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rejected Workshops</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="{% static 'css/view_workshop.css' %}">
+    <!-- Bootstrap CDN for styling -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">IWMS</a>
+            <div class="ml-auto">
+                <!-- Back to Dashboard -->
+                <a href="{% url 'main_app:organization_dashboard' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Rejected Workshops</h2>
+
+        {% if rejected_workshops %}
+            <div class="list-group">
+                {% for workshop in rejected_workshops %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5>{{ workshop.title }}</h5>
+                            <p><strong>Description:</strong> {{ workshop.description|slice:":100" }}...</p>
+                            <p><strong>Date:</strong> {{ workshop.date }}</p>
+                            <p><strong>Location:</strong> {{ workshop.location }}</p>
+                            <p><strong>Fees:</strong> ₹{{ workshop.fees|default:"Free" }}</p>
+                            <p><strong>Capacity:</strong> {{ workshop.capacity }}</p>
+                        </div>
+                        <div class="ml-auto">
+                            <!-- Delete Button -->
+                            <a href="{% url 'confirm_delete_workshop' workshop.id %}" class="btn btn-danger btn-sm">Delete</a>
+                            <a href="{% url 'edit_workshop' workshop.id %}" class="btn btn-warning btn-sm">Edit</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center">No rejected workshops found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,143 @@
+/* Reset some default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styles */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Navbar styles */
+.navbar {
+    background-color: #007bff;
+    padding: 15px;
+    text-align: right;
+}
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 10px 20px;
+    border-radius: 4px;
+    background-color: #333;
+    transition: background-color 0.3s;
+}
+
+.nav-link:hover {
+    background-color: #555;
+}
+
+/* Page Title */
+h1 {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 2em;
+    color:  #007bff;
+    margin-bottom: 20px;
+}
+
+/* Table styles */
+.internship-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px auto;
+    max-width: 1200px;
+}
+
+.internship-table th,
+.internship-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.internship-table th {
+    background-color:  #007bff;
+    color: white;
+    font-size: 16px;
+}
+
+.internship-table td {
+    background-color: #ffffff;
+    color: #333;
+    font-size: 14px;
+}
+
+.internship-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Action button styles */
+.view-btn,
+a.approve-btn,
+a.reject-btn {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 5px;
+    transition: background-color 0.3s;
+}
+
+.view-btn {
+    background-color:#28a745;
+}
+
+.view-btn:hover {
+    background-color: #28a745;
+}
+
+.approve-btn {
+    background-color: #28a745;
+}
+
+.approve-btn:hover {
+    background-color: #218838;
+}
+
+.reject-btn {
+    background-color: #dc3545;
+}
+
+.reject-btn:hover {
+    background-color: #c82333;
+}
+
+/* Centered container for table */
+.table-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive table for smaller screens */
+@media (max-width: 768px) {
+    .internship-table th, .internship-table td {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .internship-table {
+        width: 100%;
+        overflow-x: auto;
+        display: block;
+    }
+
+    .view-btn, .approve-btn, .reject-btn {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+}

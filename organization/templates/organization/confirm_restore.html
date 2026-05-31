@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Restore</title>
+    <link rel="stylesheet" href="{% static 'css/confirm_restore.css' %}">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Restore Deleted Internship</h2>
+        <p>A previously deleted internship with the title <strong>"{{ existing_internship.title }}"</strong> exists.</p>
+        <p>Would you like to restore it? Restoring will reset its status to <strong>pending</strong> for re-approval.</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input type="hidden" name="confirm_restore" value="true">
+            <button type="submit" class="btn btn-success">Restore Internship</button>
+            <a href="{% url 'main_app:organization_dashboard' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

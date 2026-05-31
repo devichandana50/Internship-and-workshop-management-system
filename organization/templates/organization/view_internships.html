@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View Internships</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="{% static 'css/view_internship.css' %}">
+    <!-- Bootstrap CDN (optional for styling) -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">IWMS</a>
+            <div class="ml-auto">
+                <!-- Back to Dashboard -->
+                <a href="{% url 'main_app:organization_dashboard' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+                <!-- View Deleted Internships -->
+                <a href="{% url 'view_deleted_internships' %}" class="btn btn-info ml-2">
+                    <i class="fas fa-trash-alt"></i> View Deleted Internships
+                </a>
+
+                <a href="{% url 'view_rejected_internships' %}" class="btn btn-danger ml-2">
+                    <i class="fas fa-times-circle"></i> View Rejected Internships
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Display Internships for the Organization -->
+    <div class="container mt-5">
+        <h2 class="text-center mb-4">Your Posted Internships</h2>
+
+        {% if internships %}
+            <div class="list-group">
+                {% for internship in internships %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5>{{ internship.title }}</h5>
+                            <p><strong>Description:</strong> {{ internship.description|slice:":100" }}...</p>
+                            <p><strong>Location:</strong> {{ internship.location }}</p>
+                            <p><strong>Amount:</strong> 
+                                {% if internship.is_free %}
+                                    N/A
+                                {% else %}
+                                    ₹{{ internship.amount}}
+                                {% endif %}
+                            </p>
+                            <p><strong>Stipend:</strong> ₹{{ internship.stipend|default:"N/A" }}</p>
+                            <p><strong>Deadline:</strong> {{ internship.deadline }}</p>
+                            <p><strong>Status:</strong> {{ internship.status}}</p>
+                        </div>
+                        <div class="ml-auto">
+                            <!-- Edit Button -->
+                            <a href="{% url 'edit_internship' internship.id %}" class="btn btn-warning btn-sm">Edit</a>
+
+                            <!-- Delete Button -->
+                            <a href="{% url 'confirm_delete_internship' internship.id %}" class="btn btn-danger btn-sm">Delete</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center">No internships posted yet. <a href="{% url 'create_internship' %}">Create one now</a>.</p>
+        {% endif %}
+    </div>
+
+    <!-- Optional JS -->
+    <script src="{% static 'js/scripts.js' %}"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.4.4/dist/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

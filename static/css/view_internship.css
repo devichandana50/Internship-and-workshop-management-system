@@ -1,0 +1,96 @@
+/* Reset some default styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styles */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Back Button Styling */
+.back-button {
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+.back-button a {
+    text-decoration: none;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.back-button a:hover {
+    background-color: #45a049;
+}
+
+/* Internship Details Styling */
+.internship-details {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.internship-details h1 {
+    color: #4CAF50;
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Text Styling for Details */
+.internship-details p {
+    font-size: 16px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.internship-details p strong {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Internship Image Styling */
+.internship-image {
+    max-width: 100%;
+    height: auto;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: block;
+    margin: 20px auto;
+}
+
+/* Responsive Design for Smaller Screens */
+@media (max-width: 768px) {
+    .internship-details {
+        padding: 15px;
+    }
+
+    .internship-details h1 {
+        font-size: 1.6em;
+    }
+
+    .internship-details p {
+        font-size: 14px;
+    }
+
+    .back-button a {
+        font-size: 14px;
+        padding: 8px 16px;
+    }
+}

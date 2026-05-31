@@ -1,0 +1,157 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/student_home.css' %}">
+    <script>
+        function showSection(section, activeTab) {
+            // Hide all sections
+            document.getElementById('internships-section').style.display = 'none';
+            document.getElementById('workshops-section').style.display = 'none';
+            document.getElementById('tips-section').style.display = 'none'; // Add this line
+            
+            // Show the selected section
+            document.getElementById(section).style.display = 'block';
+            
+            // Change tab styles
+            const tabs = document.querySelectorAll('.tab-button');
+            tabs.forEach(function(tab) {
+                tab.classList.remove('active');
+                tab.classList.remove('blue-tab');
+                tab.classList.remove('workshop-tab');
+                tab.classList.remove('tips-tab'); // Add this line for tips tab
+            });
+            
+            // Set the clicked tab to active and apply the blue color or workshop color
+            activeTab.classList.add('active');
+            if (activeTab.innerText === "Internships") {
+                activeTab.classList.add('blue-tab');
+            } else if (activeTab.innerText === "Workshops") {
+                activeTab.classList.add('workshop-tab');
+            } else if (activeTab.innerText === "Tips and Tricks") { // Add this line
+                activeTab.classList.add('tips-tab'); // Add this line
+            }
+        }
+    </script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <a href="{% url 'main_app:home' %}">IWMS</a>
+            </div>
+            <ul class="navbar-links">
+                <li><a href="{% url 'student_home' %}">Home</a></li>
+                <li>
+                    <a href="{% url 'profile' %}">
+                        <i class="fas fa-user-circle"></i> Profile
+                    </a>
+                </li>
+                <li><a href="{% url 'main_app:student_logout' %}" class="logout-btn">Logout</a></li>
+            </ul>
+            <form method="GET" action="" class="search-form">
+                <input type="text" name="q" placeholder="Search internships or workshops" value="{{ query }}" class="search-input">
+                <button type="submit" class="search-btn">
+                    <img src="{% static 'images/search-icon.png' %}" alt="Search" class="search-icon">
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <!-- Tabbed Navigation for Internships, Workshops, and Tips & Tricks -->
+    <div class="tabs">
+        <button onclick="showSection('internships-section', this)" class="tab-button blue-tab">Internships</button>
+        <button onclick="showSection('workshops-section', this)" class="tab-button workshop-tab">Workshops</button>
+        <button onclick="showSection('tips-section', this)" class="tab-button tips-tab">Tips & Tricks</button> <!-- New Tab -->
+    </div>
+
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+    <!-- Internship Section -->
+    <div id="internships-section" class="section">
+        <h1 style="text-align: center;">Available Internships</h1>
+        {% if internships %}
+        <div class="internship-list">
+            {% for internship in internships %}
+                <div class="internship-card">
+                    <div class="internship-content">
+                        <div class="internship-info">
+                            <h3 style="text-align: center;">{{ internship.title }}</h3>
+                            <p style="font-weight: bolder;">Company: {{ internship.organization.company_name}}</p>
+                            <p>Location: {{ internship.location }}</p>
+                            <p>Stipend: {{ internship.stipend|default:"Unpaid" }}</p>
+                            <p><strong>Deadline: {{ internship.deadline }}</strong></p>
+                        </div>
+                        <div class="internship-actions">
+                            {% if internship.image %}
+                                <a href="{{ internship.image.url }}" target="_blank">
+                                    <img src="{{ internship.image.url }}" alt="{{ internship.title }}" class="flyer-image">
+                                </a>
+                            {% endif %}
+                            <button class="view-btn">
+                                <a href="{% url 'internship_detail' internship.id %}">View Details</a>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p style="text-align: center;">No Internships posted yet. Check back later!</p>
+    {% endif %}
+    </div>
+
+    <!-- Workshop Section -->
+    <div id="workshops-section" class="section">
+        <h1 style="text-align: center;">Available Workshops</h1>
+        {% if workshops %}
+            <div class="workshop-list">
+                {% for workshop in workshops %}
+                    <div class="workshop-card">
+                        <div class="workshop-content">
+                            <div class="workshop-info">
+                                <h3 style="text-align: center;">{{ workshop.title }}</h3>
+                                <p>Location: {{ workshop.location }}</p>
+                                <p>Fees: {{ workshop.fees|default:"Free" }}</p>
+                                <p><strong>Date: {{ workshop.date }}</strong></p>
+                            </div>
+                            <div class="workshop-actions">
+                                <button class="view-btn">
+                                    <a href="{% url 'workshop_details' workshop.id %} ">View Details</a>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="text-align: center;">No workshops posted yet. Check back later!</p>
+        {% endif %}
+    </div>
+
+    <!-- Tips & Tricks Section (New Tab) -->
+    <div id="tips-section" class="section">
+        <h1 style="text-align: center;">
+            <i class="fas fa-lightbulb" style="color: #f39c12; margin-right: 10px;"></i> <!-- Lightbulb Icon -->
+            Tips and Tricks
+        </h1>
+        <p style="text-align: center; font-size: 18px;">
+            Explore valuable insights, tips, and tricks to help you excel in your academic and professional journey. Whether you're looking for study hacks, career advice, or life skills, we've got you covered. Click below to explore more!
+        </p>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{% url 'tips_tricks_page' %}" class="explore-btn">Explore</a>    
+        </div>
+    </div>
+</body>
+</html>

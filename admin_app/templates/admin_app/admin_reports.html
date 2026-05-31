@@ -1,0 +1,202 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Reports</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css">
+    <style>
+        /* Navbar Styling */
+        .navbar {
+            background-color: #0e85fc;
+            padding: 10px;
+        }
+        .navbar-brand {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+        .navbar a:hover {
+            color: #f8f9fa;
+        }
+        .navbar .nav-link:hover {
+        background-color: #000102;
+    }
+
+        /* Report Card Styling */
+        .report-card {
+            padding: 15px;
+            color: white;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .report-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Card Colors */
+        .bg-blue { background-color: #007bff; }
+        .bg-green { background-color: #28a745; }
+        .bg-orange { background-color: #fd7e14; }
+        .bg-red { background-color: #c40101; }
+        .bg-purple { background-color: #6f42c1; }
+        .bg-pink { background-color: crimson; }
+        .bg-hash{background-color: cadetblue;}
+
+        /* Spacing */
+        .container {
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Admin Reports</a>
+        <nav class="navbar">
+            <a href="/custom-admin/admin_dashboard" class="nav-link">Back to Dashboard</a>
+        </nav>
+    </div>
+    </nav>
+
+    <div class="container">
+        <h2 class="text-center">Generate Reports</h2>
+
+        <!-- Report Filters -->
+        <form method="GET" action="{% url 'admin_app:admin_reports' %}">
+            <div class="row">
+                <div class="col-md-4">
+                    <label for="time_period">Select Time Period</label>
+                    <select class="form-control" id="time_period" name="time_period">
+                        <option value="since_start" {% if time_period == "since_start" %}selected{% endif %}>All Time</option>
+                        <option value="1_month" {% if time_period == "1_month" %}selected{% endif %}>Last 1 Month</option>
+                        <option value="1_year" {% if time_period == "1_year" %}selected{% endif %}>Last 1 Year</option>
+                        <option value="custom" {% if time_period == "custom" %}selected{% endif %}>Custom Date Range</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="start_date">Start Date</label>
+                    <input type="date" class="form-control" id="start_date" name="start_date" value="{{ start_date|default:'' }}" {% if time_period != "custom" %}disabled{% endif %}>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="end_date">End Date</label>
+                    <input type="date" class="form-control" id="end_date" name="end_date" value="{{ end_date|default:'' }}" {% if time_period != "custom" %}disabled{% endif %}>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-3">Generate Report</button>
+        </form>
+
+        <!-- Display Report Data -->
+        <div class="mt-5">
+            <h4 class="text-center">Report Summary</h4>
+            <div class="row g-3 row-cols-1 row-cols-md-3 mt-3">
+                <div class="col">
+                    <div class="report-card bg-blue">
+                        <p>Approved Internships</p>
+                        <h3>{{ approved_internships }}</h3>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="report-card bg-green">
+                        <p>Approved Workshops</p>
+                        <h3>{{ approved_workshops }}</h3>
+                    </div>
+                </div>
+                <div class="col">
+                    <a href="{% url 'admin_app:registered_organizations' %}?time_period={{ time_period }}&start_date={{ start_date }}&end_date={{ end_date }}" style="text-decoration: none;">             
+                    <div class="report-card bg-orange">
+                        <p>Registered Organizations</p>
+                        <h3>{{ registered_organizations }}</h3>
+                    </div>
+                    </a>
+                </div>
+                <div class="col">
+                    <div class="report-card bg-red">
+                        <p>Registered Students/Graduates</p>
+                        <h3>{{ registered_student }}</h3>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="report-card bg-purple">
+                        <p>Total Internship Applications</p>
+                        <h3>{{ total_applicants }}</h3>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="report-card bg-pink">
+                        <p>Total Workshop Applications</p>
+                        <h3>{{ workshop_applicant }}</h3>
+                    </div>
+                </div>
+                <a href="{% url 'admin_app:revenue_report' %}?time_period={{ time_period }}&start_date={{ start_date }}&end_date={{ end_date }}" style="text-decoration: none;">
+                    <div class="report-card bg-hash">
+                        <p>Total Revenue earned</p>
+                        <h3>{{ total_revenue }}</h3>
+                    </div>
+                </a>                
+            </div>
+        </div>
+    </div>
+    <script>
+        const timePeriodSelect = document.getElementById("time_period");
+        const startDateInput = document.getElementById("start_date");
+        const endDateInput = document.getElementById("end_date");
+        const reportForm = document.querySelector("form");
+    
+        timePeriodSelect.addEventListener("change", function () {
+            if (this.value === "custom") {
+                startDateInput.disabled = false;
+                endDateInput.disabled = false;
+            } else {
+                startDateInput.disabled = true;
+                endDateInput.disabled = true;
+                startDateInput.value = "";
+                endDateInput.value = "";
+            }
+        });
+    
+        reportForm.addEventListener("submit", function (e) {
+            const timePeriod = timePeriodSelect.value;
+    
+            if (timePeriod === "custom") {
+                const startDate = new Date(startDateInput.value);
+                const endDate = new Date(endDateInput.value);
+                const today = new Date();
+    
+                if (!startDateInput.value || !endDateInput.value) {
+                    alert("Please select both start and end dates.");
+                    e.preventDefault();
+                    return;
+                }
+    
+                if (startDate > endDate) {
+                    alert("Start date cannot be after end date.");
+                    e.preventDefault();
+                    return;
+                }
+    
+                if (endDate > today) {
+                    alert("End date cannot be in the future.");
+                    e.preventDefault();
+                    return;
+                }
+            }
+        });
+    </script>    
+</body>
+</html>

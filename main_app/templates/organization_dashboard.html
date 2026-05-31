@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organization Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <nav class="navbar">
+            <ul class="navbar-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="{% url 'main_app:organization_dashboard' %}">Dashboard</a></li>
+                <li><a href="{% url 'main_app:organization_logout' %}">Logout</a></li>
+                <li>
+                    <a href="{% url 'inbox' organization.id %}" class="inbox-link">
+                        <i class="fas fa-inbox"></i>
+                        {% if unread_messages > 0 %}
+                            <span class="notification-count">{{ unread_messages }}</span>
+                        {% endif %}
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    </div> 
+    <!-- Main Dashboard Content -->
+    <div class="container">
+        <h1>Welcome, {{organization.company_name}}!</h1>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-card">
+            <div>
+                <p class="card-title">Manage Your Internships</p>
+                <p class="card-content">Create and manage internship posts for students/Graduates to apply to.</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="{% url 'create_internship' %}">Create Internship</a>
+                <a href="{% url 'view_internships' %}">View Internships</a>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div>
+                <p class="card-title">Manage Your Workshops</p>
+                <p class="card-content">Create and manage workshops posts for students/Graduates to apply to.</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="{% url 'create_workshop' %}">Create workshops</a>
+                <a href="{% url 'view_workshops' %}">View workshops</a>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div>
+                <p class="card-title">Manage Applications</p>
+                <p class="card-content">Review students applications for your internship posts.</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="{% url 'manage_applications' %}">Manage Applications</a>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div>
+                <p class="card-title">Manage Tips & Tricks</p>
+                <p class="card-content">Create and manage 'Tips and Tricks' to help users with interviews and studies.</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="{% url 'manage_tipstricks' %}" class="btn btn-primary">Manage Tips & Tricks</a>
+            </div>
+        </div>
+        
+
+        <div class="dashboard-card">
+            <div>
+                <p class="card-title">Settings</p>
+                <p class="card-content">Update your organization profile, contact details, and password.</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="{% url 'edit_profile' %}">Edit Profile</a>
+            </div>
+        </div>
+    </div>    
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 Internship & Workshop Management System</p>
+    </footer>
+</body>
+</html>

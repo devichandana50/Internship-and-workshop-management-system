@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ internship.title }} - Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/internship_detail.css' %}">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="{% url 'student_home' %}">Home</a></li>
+            <li>
+                <a href="{% url 'profile' %}">
+                    <i class="fas fa-user-circle"></i> Profile
+                </a>
+            <li><a href="{% url 'main_app:student_logout' %}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Internship Detail Section -->
+    <div class="internship-detail-container">
+        <div class="internship-header">
+            <h1>{{ internship.title }}</h1>
+            <p class="company-name">{{ internship.organization.company_name }}</p>
+            <!-- <p><strong>Status:</strong> {{ internship.status|capfirst }}</p> -->
+        </div>
+
+        <div class="internship-main">
+            <div class="internship-info">
+                <table>
+                    <tr>
+                        <td><strong>Description:</strong></td>
+                        <td>{{ internship.description }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Start Date:</strong></td>
+                        <td>{{ internship.start_date }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Duration:</strong></td>
+                        <td>{{ internship.duration }} months</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Location:</strong></td>
+                        <td>{{ internship.location }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Stipend:</strong></td>
+                        <td>{{ internship.stipend|default:"Unpaid" }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Skills Required:</strong></td>
+                        <td>{{ internship.skills }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Deadline:</strong></td>
+                        <td>{{ internship.deadline }}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Amount:</strong></td>
+                        <td>{% if internship.is_free %}Free{% else %}{{ internship.amount }}{% endif %}</td>
+                    </tr>
+                </table>
+            </div>
+
+           <!-- Apply Now Button -->
+<div class="apply-now-container">
+    <button class="apply-btn" id="apply-btn" {% if is_deadline_passed %}disabled{% endif %}>
+        {% if is_deadline_passed %}
+            Deadline Passed
+        {% else %}
+            Apply Now
+        {% endif %}
+    </button>
+</div>
+    </div>
+    </div>
+</body>
+</html>
+
+<script>
+    // Passing the boolean value directly from Django template to JavaScript
+    var isDeadlinePassed = "{{ is_deadline_passed|yesno:'true,false'|escapejs }}";
+
+    // Check the deadline status and perform the action when button is clicked
+    document.getElementById('apply-btn').addEventListener('click', function() {
+        if (isDeadlinePassed === 'true') {
+            alert('Sorry, the deadline has passed for this internship.');
+        } else {
+            window.location.href = "{% url 'apply_for_internship' internship.id %}";
+        }
+    });
+</script>

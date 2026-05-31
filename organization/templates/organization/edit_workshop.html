@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Workshop</title>
+    <!-- Link to CSS -->
+    <link rel="stylesheet" href="{% static 'css/edit_internship.css' %}">
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">IWMS</a>
+            <div class="ml-auto">
+                <a href="{% url 'view_workshops' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Workshops
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <h2 class="text-center mb-4">Edit Workshop</h2>
+
+        <!-- Display Messages -->
+        <!-- {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %} -->
+
+        <div class="card p-4 shadow">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="id_title">Title:</label>
+                    {{ form.title }}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_description">Description:</label>
+                    {{ form.description }}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_date">Date:</label>
+                    <input type="date" name="date" class="form-control" value="{{ workshop.date|date:'Y-m-d' }}">
+                </div>
+                
+                
+                <div class="form-group">
+                    <label for="id_duration">Duration(in hours):</label>
+                    {{ form.duration }}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_location">Location:</label>
+                    {{ form.location }}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_fees">Fees (if applicable):</label>
+                    <input type="number" name="fees" class="form-control" value="{{ form.fees.value|default:'N/A' }}" step="any" placeholder="N/A">
+                </div>                
+                
+                <div class="form-group">
+                    <label for="id_capacity">Capacity:</label>
+                    {{ form.capacity }}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_keywords">Keywords (comma-separated):</label>
+                    {{ form.keywords }}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>

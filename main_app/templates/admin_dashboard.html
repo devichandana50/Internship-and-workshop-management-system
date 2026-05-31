@@ -1,0 +1,96 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/admin_dashboard.css' %}">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <nav class="navbar">
+            <ul class="navbar-menu">
+                <li><a href="/">Home</a></li>
+                <li><a href="/custom-admin/admin_dashboard">Dashboard</a></li>
+                <li><a href="{% url 'main_app:admin_logout' %}">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <div class="container">
+        <h1>Welcome, Admin!</h1>
+
+        <!-- Dashboard Cards -->
+
+        <div class="dashboard-card">
+            <div>
+                <p class="card-title">Manage Internship posts</p>
+                <p class="card-content">Manage all internship posts.</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="/custom-admin/manage-internship-posts/">Manage Internship posts</a>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div>
+                <p class="card-title">Manage Workshop posts</p>
+                <p class="card-content">Manage all workshops posts.</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="/custom-admin/manage-workshop-posts/">Manage Workshop posts</a>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div>
+                <p class="card-title">Manage Organizations</p>
+                <p class="card-content">Manage all organization records.</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="/custom-admin/manage-organizations/">Manage Organizations</a>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div>
+                <p class="card-title">Manage Students/Users</p>
+                <p class="card-content">Manage all Students/User records.</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="/custom-admin/manage-student">Manage Students/Users</a>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div>
+                <p class="card-title">Manage Tips & Tricks</p>
+                <p class="card-content">Manage all tips and tricks entered by users and organizations</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="{% url 'admin_app:manage_tips' %}">Manage T&T</a>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <div>
+                <p class="card-title">Generate Reports</p>
+                <p class="card-content">Generate activity reports for students and organizations.</p>
+            </div>
+            <div class="dashboard-actions">
+                <a href="{% url 'admin_app:admin_reports' %}">Generate Report</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2025 Internship & Workshop Management System</p>
+    </footer>
+</body>
+</html>

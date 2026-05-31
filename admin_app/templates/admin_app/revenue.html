@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revenue Report</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css">
+    
+    <style>
+        /* Hide the print button when printing */
+        @media print {
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 class="text-center">Revenue Report of IWMS</h2>
+        <h4 style="font-size: 16px; font-weight: normal; color: #555; line-height: 1.5;">
+            Email: contact@iwm.com <br>
+            Phone: +1 234 567 890 <br>
+            Address: 1234 Internship Lane, City, Country
+        </h4>
+        
+        <!-- Print Button -->
+        <div class="text-end no-print">
+            <a href="{% url 'admin_app:admin_reports' %}" class="btn btn-secondary">Back to Reports</a>
+            <button class="btn btn-primary" onclick="window.print()">🖨 Print Report</button>
+        </div>
+
+        <!-- Total Revenue -->
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card text-white bg-primary mb-3">
+                    <div class="card-body text-center">
+                        <h5>Total Internship Revenue</h5>
+                        <h3>₹ {{ internship_revenue }}</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card text-white bg-success mb-3">
+                    <div class="card-body text-center">
+                        <h5>Total Workshop Revenue</h5>
+                        <h3>₹ {{ workshop_revenue }}</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Revenue by Organization -->
+        <h3 class="mt-5">Revenue by Organization</h3>
+        
+        <h4 class="mt-3">Internship Revenue</h4>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Organization</th>
+                    <th>Revenue (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for org in internship_revenue_by_org %}
+                <tr>
+                    <td>{{ org.internship__organization__company_name }}</td>
+                    <td>₹ {{ org.total }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" class="text-center">No revenue from internships.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h4 class="mt-3">Workshop Revenue</h4>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Organization</th>
+                    <th>Revenue (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for org in workshop_revenue_by_org %}
+                <tr>
+                    <td>{{ org.workshop__organization__company_name }}</td>
+                    <td>₹ {{ org.total }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2" class="text-center">No revenue from workshops.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

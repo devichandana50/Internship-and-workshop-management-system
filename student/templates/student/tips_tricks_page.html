@@ -1,0 +1,163 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tips & Tricks</title>
+    <link rel="stylesheet" href="{% static 'css/tips_tricks.css' %}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo"><a href="{% url 'student_home' %}">IWMS</a></div>
+        <ul class="navbar-links">
+            <li><a href="{% url 'student_home' %}">Home</a></li>
+            <li><a href="{% url 'profile' %}"><i class="fas fa-user"></i> Profile</a></li>
+            <li><a href="{% url 'main_app:student_logout' %}" class="logout-btn">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <button onclick="showTab('experiences', this)" class="tab-button active">Experiences</button>
+        <button onclick="showTab('videos', this)" class="tab-button">Videos/Articles</button>
+        <button onclick="showTab('questionnaires', this)" class="tab-button">Interview Q&A</button>
+    </div>
+
+    <div class="content">
+
+        <!-- 📝 Experiences Section -->
+        <div id="experiences" class="tab-content">
+            <h2><i class="fas fa-users"></i> Shared Experiences</h2>
+            <a href="{% url 'add_experience' %}" class="add-btn">+ Add Experience</a>
+            {% if experiences %}
+                <ul class="experience-list">
+                    {% for experience in experiences %}
+                        <li class="experience-card">
+                            <p class="index">#{{ forloop.counter }}</p> <!-- Index -->
+                            <h3>{{ experience.role }}</h3>
+                            <p>{{ experience.description }}</p>
+                            <p><strong>Posted by:</strong> {{ experience.student.username }}</p>
+                            <button class="upvote-btn" data-experience-id="{{ experience.id }}">
+                                👍 <span id="upvote-count-{{ experience.id }}">{{ experience.upvotes }}</span>
+                            </button>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No experiences shared yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- 🎥 Videos & Articles Section -->
+<div id="videos" class="tab-content" style="display: none;">
+    <h2><i class="fas fa-video"></i> Videos & Articles</h2>
+    <a href="{% url 'add_resource' %}" class="add-btn">+ Add Video/Article</a>
+    
+    {% if videos_articles %}
+        <div class="video-container">
+            {% for resource in videos_articles %}
+                <div class="video-card">
+                    <p class="index">#{{ forloop.counter }}</p> <!-- Index -->
+
+                    <!--  Show Title First -->
+                    <h3>{{ resource.title }}</h3>
+
+                    <!--  If Video, Show Clickable Link Instead of Embed -->
+                    {% if resource.category == "Video" %}
+                        <a href="{{ resource.url }}" target="_blank" class="video-link">
+                            ▶ Watch Video
+                        </a>
+                    {% else %}
+                        <!-- 📄 If Article, Show Clickable Link -->
+                        <a href="{{ resource.url }}" target="_blank" class="article-link">
+                            📄 Read Article
+                        </a>
+                    {% endif %}
+
+                    <!-- ℹ️ Posted By Information -->
+                    <p><strong>Posted by:</strong> 
+                        {% if resource.student %}
+                            {{ resource.student.username }}  
+                        {% elif resource.organization %}
+                            {{ resource.organization.company_name }}
+                        {% else %}
+                            Anonymous
+                        {% endif %}
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No videos or articles available.</p>
+    {% endif %}
+</div>
+
+        <!-- 📜 Questionnaires Section -->
+        <div id="questionnaires" class="tab-content" style="display: none;">
+            <h2><i class="fas fa-file-alt"></i> Interview Q&A</h2>
+            {% if questionnaires %}
+                <div class="questionnaire-container">
+                    {% for questionnaire in questionnaires %}
+                        <div class="questionnaire-card">
+                            <p class="index">#{{ forloop.counter }}</p> <!-- Index -->
+                            <h3>{{ questionnaire.role }}</h3>
+                            <p><strong>Question:</strong> {{ questionnaire.question }}</p>
+                            <p><strong>Answer:</strong> {% if questionnaire.answer %}{{ questionnaire.answer }}{% else %}Not answered yet{% endif %}</p>
+                            <p><strong>Posted by:</strong> 
+                                {% if questionnaire.student %}
+                                    {{ questionnaire.student.username }}
+                                {% else %}
+                                    {{ questionnaire.organization.company_name }}
+                                {% endif %}
+                            </p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p>No questionnaires available.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function showTab(sectionId, activeTab) {
+            let sections = document.querySelectorAll('.tab-content');
+            sections.forEach(section => section.style.display = 'none');
+            document.getElementById(sectionId).style.display = 'block';
+
+            let tabs = document.querySelectorAll('.tab-button');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            activeTab.classList.add('active');
+        }
+        document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".upvote-btn").forEach(button => {
+            button.addEventListener("click", function () {
+                let experienceId = this.getAttribute("data-experience-id");
+                let upvoteCountElement = document.getElementById(`upvote-count-${experienceId}`);
+
+                fetch(`/student/upvote-experience/${experienceId}/`, {  // Make sure the correct path is used
+                    method: "POST",
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest",
+                        "X-CSRFToken": "{{ csrf_token }}"  
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        upvoteCountElement.textContent = data.upvotes;
+                    } else {
+                        alert("Error upvoting experience.");
+                    }
+                })
+                .catch(error => console.error("Error:", error));
+            });
+        });
+    });
+
+    </script>
+</body>
+</html>

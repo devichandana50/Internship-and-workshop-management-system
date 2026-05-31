@@ -1,0 +1,351 @@
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* background: linear-gradient(to right, #d45656, #e6ebf5); */
+    /* background-color: rgb(8, 201, 178); */
+     background: rgb(235, 234, 239); 
+}
+
+/* Navbar Styles */
+.navbar {
+    background-color: #0056b3;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.navbar-container {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+}
+.logo a {
+    color: white;
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: bold;
+}
+.navbar-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+.navbar-links li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.icon {
+    width: 25px;
+    height: 25px;
+}
+.logout-btn {
+    background-color: #ff4136;
+    padding: 8px 15px;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+.logout-btn:hover {
+    background-color: #e03830;
+}
+/* Search Form Styles */
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.search-input {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 250px;
+    font-size: 1rem;
+}
+.search-btn {
+    background-color: white;
+    border: none;
+    cursor: pointer;
+}
+.search-icon {
+    width: 25px;
+    height: 25px;
+}
+
+
+/* Style the main container */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Tabs Container */
+.tabs {
+    margin-top: 30px;
+    background: rgb(60, 80, 210);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    gap: 15px; /* Added space between buttons */
+    justify-content: center;
+}
+
+/* Individual Tab Buttons */
+.tab-button {
+    padding: 15px 30px;
+    border: none;
+    cursor: pointer;
+    flex: 1;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s;
+    border-radius: 5px;
+    background: #f4f4f9;
+    text-align: center;
+}
+
+.tab-button:hover {
+    /* background-color: #d1d8e0; */
+    background-color: #981010;
+    transform: scale(1.05);
+}
+
+.tab-button.active {
+    color: rgb(19, 199, 88);
+    font-weight: bold;
+    font-size: larger;
+}
+
+/* Section Styling */
+.section {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    /* background: rgb(37,9,121); */
+    background: radial-gradient(circle, rgba(37,9,121,1) 15%, rgba(0,212,255,1) 100%);    margin: 30px auto;
+    width: 90%;
+    max-width: 1000px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.6s ease-in-out forwards;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.internship-list,
+.workshop-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start; /* Align from left to right */
+    padding: 20px;
+}
+
+/* Internship Card */
+.internship-card {
+    background-color: #f0f8ff; /* Light Blue */
+    border: 2px solid #0056b3; /* Blue Border */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 320px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+.internship-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.internship-card h3 {
+    font-size: 1.6em;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+/* Internship Info */
+.internship-info p {
+    color: #7f8c8d;
+    font-size: 0.95em;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+/* Internship Flyer */
+.flyer-image {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 6px;
+    align-self: center;
+    margin-bottom: 10px;
+}
+
+/* Internship Actions */
+.internship-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* View Button */
+.view-btn {
+    padding: 12px 20px;
+    font-size: 1em;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.view-btn:hover {
+    background-color: #2ecc71;
+    transform: scale(1.05);
+}
+
+.view-btn a {
+    text-decoration: none;
+    color: white;
+}
+
+.view-btn a:hover {
+    text-decoration: underline;
+}
+
+/* Workshop Card */
+.workshop-card {
+    background-color: #fff3e0; /* Light Orange */
+    border: 2px solid #ff9800; /* Orange Border */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 320px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .internship-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .internship-list {
+        grid-template-columns: 1fr;
+    }
+}
+/* Explore Button */
+.explore-btn {
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.explore-btn:hover {
+    background-color: #2ecc71;
+    transform: translateY(-5px);
+}
+
+/* Explore Button Container */
+.explore-btn-container {
+    text-align: center;
+    margin-top: 20px;
+    opacity: 0; /* Start with hidden content */
+    animation: fadeInUp 1.5s ease-out 1s forwards; /* Delayed animation */
+}
+/* Responsive Design */
+@media (max-width: 768px) {
+    .workshop-list {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .workshop-list {
+        grid-template-columns: 1fr;
+    }
+
+    #workshops-section h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Tips & Tricks Section */
+#tips-section {
+    background-color: #f9f9f9;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    margin-top: 40px;
+    text-align: center;
+    opacity: 0; /* Start with hidden content */
+    animation: fadeInUp 1.5s ease-out forwards; /* Apply animation */
+}
+
+/* Fade and slide up animation */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(50px); /* Start below the section */
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0); /* End at the normal position */
+    }
+}
+
+/* Introductory Paragraph */
+#tips-section p {
+    font-size: 1.2rem;
+    color: #555;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: 0 auto;
+    opacity: 0; /* Start with hidden content */
+    animation: fadeInUp 1.5s ease-out 0.5s forwards; /* Delayed animation */
+}

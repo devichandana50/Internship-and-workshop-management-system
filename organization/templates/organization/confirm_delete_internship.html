@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Delete</title>
+    <link rel="stylesheet" href="{% static 'css/confirm_delete.css' %}">
+</head>
+<body>
+    <div class="container text-center">
+        <h2>Confirm Internship Deletion</h2>
+        <p><strong>Title:</strong> {{ internship.title }}</p>
+        <p><strong>Description:</strong> {{ internship.description }}</p>
+
+        <div class="button-group">
+            <form method="POST" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            </form>
+            <a href="{% url 'view_internships' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Experience</title>
+    <link rel="stylesheet" href="{% static 'css/tips_tricks.css' %}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo"><a href="{% url 'student_home' %}">IWMS</a></div>
+        <ul class="navbar-links">
+            <li><a href="{% url 'student_home' %}">Home</a></li>
+            <li><a href="{% url 'profile' %}"><i class="fas fa-user"></i> Profile</a></li>
+            <li><a href="{% url 'main_app:student_logout' %}" class="logout-btn">Logout</a></li>
+        </ul>
+    </nav>
+
+    <div class="content">
+        <h2>Add Your Experience</h2>
+
+        <form action="{% url 'add_experience' %}" method="POST">
+            {% csrf_token %}
+            <label for="role">Role:</label>
+            <input type="text" name="role" id="role" required>
+
+            <label for="description">Experience Description:</label>
+            <textarea name="description" id="description" rows="5" required></textarea>
+
+            <button type="submit" class="add-btn">Submit Experience</button>
+        </form>
+    </div>
+
+</body>
+</html>

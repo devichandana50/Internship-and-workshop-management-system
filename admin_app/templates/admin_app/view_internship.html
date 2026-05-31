@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Details</title>
+    <link rel="stylesheet" href="{% static 'css/view_internship.css' %}">
+</head>
+<body>
+
+    <div class="back-button">
+        <a href="{% url 'admin_app:manage_internship_posts' %}">Back to Internship Posts</a>
+    </div>
+
+    <div class="internship-details">
+        <h1>{{ internship.title }}</h1>
+        
+        <p><strong>Description:</strong> {{ internship.description }}</p>
+        <p><strong>Start Date:</strong> {{ internship.start_date }}</p>
+        <p><strong>Duration:</strong> {{ internship.duration }} months</p>
+        <p><strong>Location:</strong> {{ internship.location }}</p>
+        <p><strong>Stipend:</strong> {{ internship.stipend }}</p>
+        <p><strong>Skills:</strong> {{ internship.skills }}</p>
+        <p><strong>Deadline:</strong> {{ internship.deadline }}</p>
+        <p><strong>Keywords:</strong> {{ internship.keywords }}</p>
+        <p><strong>Status:</strong> {{ internship.get_status_display }}</p>
+        <p><strong>Payment Status:</strong> 
+            {% if internship.is_free %}
+                Free Internship
+            {% else %}
+                Paid Internship - Amount: {{ internship.amount }}
+            {% endif %}
+        </p>
+
+        {% if internship.image %}
+            <img src="{{ internship.image.url }}" alt="Internship Image" class="internship-image">
+        {% endif %}
+    </div>
+</body>
+</html>

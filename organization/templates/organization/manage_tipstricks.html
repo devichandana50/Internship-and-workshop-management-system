@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Tips & Tricks</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    .container {
+        max-width:1500px;
+        background: #ffffff;
+        border: 1px solid #e3e6eb;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    </style> 
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="#">IWMS</a>
+            <div class="ml-auto">
+                <a href="{% url 'main_app:organization_dashboard' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </nav>
+<div class="container mt-4">
+    <h2 style="text-align: center;">Manage Tips & Tricks - {{ organization.company_name }}</h2>
+
+    <!-- Tabs for switching between Questionnaire & Resources -->
+    <ul class="nav nav-tabs" id="tipsTabs">
+        <li class="nav-item">
+            <a class="nav-link active" id="questionnaire-tab" data-bs-toggle="tab" href="#questionnaire">Interview Q&A</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="resources-tab" data-bs-toggle="tab" href="#resources">Articles/Videos</a>
+        </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content mt-3">
+
+        <!-- Questionnaire Section -->
+        <div class="tab-pane fade show active" id="questionnaire">
+            <h3>Interview Q&A</h3>
+            <a href="{% url 'add_questionnaire' %}" class="btn btn-primary mb-3">Add Interview Q&A</a>
+
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Role</th>
+                        <th>Question</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for q in questionnaires %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ q.role }}</td>
+                        <td>{{ q.question }}</td>
+                        <td>
+                            {% if q.is_approved %}
+                                <span class="badge bg-success">Approved</span>
+                            {% else %}
+                                <span class="badge bg-warning">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'delete_questionnaire' q.id %}" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">No Interview Q&A added yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Article/Video Section -->
+        <div class="tab-pane fade" id="resources">
+            <h3>Articles & Videos</h3>
+            <a href="{% url 'add_resource' %}" class="btn btn-primary mb-3">Add Video/Article</a>
+
+            <table class="table table-bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in resources %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><a href="{{ r.url }}" target="_blank">{{ r.title }}</a></td>
+                        <td>{{ r.category }}</td>
+                        <td>
+                            {% if r.is_approved %}
+                                <span class="badge bg-success">Approved</span>
+                            {% else %}
+                                <span class="badge bg-warning">Pending</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'delete_resource' r.id %}" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center">No resources added yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<!-- Bootstrap JS and Popper.js -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+
+</body>
+</html>

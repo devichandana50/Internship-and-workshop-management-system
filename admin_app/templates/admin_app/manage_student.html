@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Student</title>
+    <link rel="stylesheet" href="{% static 'css/manage_student.css' %}">
+
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="/custom-admin/admin_dashboard" class="nav-link">Back to Dashboard</a>
+        </nav>
+    </header>
+    <h2>Manage Students</h2>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th> <!-- Added ID column -->
+            <th>Username</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td> <!-- Fetch and display student ID -->
+            <td>{{ student.username }}</td>
+            <td>{{ student.email }}</td>
+            <td>
+                {% if student.is_blocked %}
+                    Blocked
+                {% else %}
+                    Active
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'admin_app:toggle_block_student' student.id %}" class="btn btn-warning">
+                    {% if student.is_blocked %}
+                        Unblock
+                    {% else %}
+                        Block
+                    {% endif %}
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>
